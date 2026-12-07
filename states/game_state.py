@@ -6,10 +6,12 @@ class GameState(State):
 
     def __init__(self, game):
         super().__init__(game)
+        
 
     def handle_event(self, event):
-        if event.type == pygame.KEYDOWN:
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_RETURN:
             self.game.push_state(PauseState(self.game))
+
 
     def draw(self, screen):
         screen.fill((20,20,40))

@@ -1,6 +1,7 @@
 import sys
 import pygame
-from states.game_state import *
+from states.game_state import GameState
+from systems.event_bus import EventBus
 
 class Game:
 
@@ -9,10 +10,10 @@ class Game:
         self.screen = pygame.display.set_mode((800, 600))
         pygame.display.set_caption("Pykemon Red")
         
-        # 1. Adicionado o relógio para controlar o FPS
         self.clock = pygame.time.Clock()
 
-        # State Stack
+        self.event_bus = EventBus()
+
         self.state_stack = []
         self.push_state(GameState(self))
 
@@ -27,7 +28,6 @@ class Game:
         while self.state_stack:
             current_state = self.state_stack[-1]
 
-            # 2. Todo o conteúdo do frame foi devidamente indentado para dentro do while
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     pygame.quit()

@@ -1,11 +1,15 @@
 import pygame
 from .state import *
+from .battle_state import BattleState
 
 class PauseState(State):
 
     def handle_event(self, event):
-        if event.type == pygame.KEYDOWN and event.key == pygame.K_RETURN:
-            self.game.pop_state()
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_RETURN:
+                self.game.pop_state()
+            if event.key == pygame.K_SPACE:
+                self.game.push_state(BattleState(self.game))
 
     def draw(self, screen):
         overlay = pygame.Surface((800, 600), pygame.SRCALPHA)
